@@ -1,0 +1,377 @@
+
+<style>
+  .kr-y2k-app button {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+    will-change: transform, box-shadow;
+  }
+
+  .kr-y2k-app button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(74, 46, 73, 0.25), 0 0 0 2px rgba(255, 255, 255, 0.65) !important;
+    filter: brightness(1.04);
+  }
+
+  .kr-y2k-app button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(74, 46, 73, 0.18) !important;
+  }
+</style>
+
+<div class="kr-y2k-app" style="min-height: 100vh; background-color: #ece5f2; background-image: radial-gradient(circle at 15% 18%, rgba(162, 192, 165, 0.35) 0%, rgba(162, 192, 165, 0) 46%), radial-gradient(circle at 86% 24%, rgba(196, 174, 208, 0.38) 0%, rgba(196, 174, 208, 0) 48%), radial-gradient(circle at 78% 84%, rgba(158, 188, 161, 0.30) 0%, rgba(158, 188, 161, 0) 46%), linear-gradient(165deg, #f3eef7 0%, #e7dfee 52%, #e3eae3 100%); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #362238; padding-bottom: 104px; position: relative; overflow-x: hidden;">
+
+  <!-- SOFT PURPLE + A LITTLE BLURRED SAGE GREEN SHADOW SHADE -->
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;">
+    <div style="position: absolute; top: -110px; left: -90px; width: 420px; height: 420px; border-radius: 50%; background: rgba(158, 189, 162, 0.34); filter: blur(90px);"></div>
+    <div style="position: absolute; top: 20%; right: -110px; width: 430px; height: 430px; border-radius: 50%; background: rgba(188, 163, 201, 0.30); filter: blur(96px);"></div>
+    <div style="position: absolute; bottom: -120px; left: 24%; width: 450px; height: 450px; border-radius: 50%; background: rgba(166, 194, 170, 0.26); filter: blur(100px);"></div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header style="position: sticky; top: 14px; z-index: 20; max-width: 960px; margin: 0 auto; padding: 0 16px;">
+    <div style="background: #fbf7fc; border: 2px solid #8c698a; border-radius: 999px; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 24px rgba(74, 46, 73, 0.16);">
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #8b6789, #7d967c); border: 1.5px solid #5c3f34; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1rem;">
+          ✦
+        </div>
+        <div>
+          <div style="font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.14rem; color: #3c243d; line-height: 1.1;">
+            KR-CHAT <span style="font-family: 'Courier New', monospace; font-size: 0.72rem; background: #dce6db; color: #3c543b; border: 1px solid #7d967c; padding: 2px 8px; border-radius: 999px; vertical-align: middle;">UUM@SLCP</span>
+          </div>
+          <div style="font-family: 'Courier New', monospace; font-size: 0.72rem; font-weight: 700; color: #694a3c;">Korean pragmatics & politeness</div>
+        </div>
+      </div>
+
+      <nav style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button
+          type="button"
+          (click)="setTab('checker')"
+          [style.background]="activeTab === 'checker' ? '#6e876d' : '#ece2ef'"
+          [style.color]="activeTab === 'checker' ? '#ffffff' : '#3c243d'"
+          [style.borderColor]="activeTab === 'checker' ? '#4d634c' : '#9c7d9a'"
+          style="border: 1.5px solid; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+          ✦ Halaman Utama
+        </button>
+
+        <button
+          type="button"
+          (click)="setTab('levels')"
+          [style.background]="activeTab === 'levels' ? '#7d567b' : '#e1ebe0'"
+          [style.color]="activeTab === 'levels' ? '#ffffff' : '#344a33'"
+          [style.borderColor]="activeTab === 'levels' ? '#593957' : '#7d967c'"
+          style="border: 1.5px solid; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+          Jondaemal & Banmal
+        </button>
+
+        <button
+          type="button"
+          (click)="setTab('about')"
+          [style.background]="activeTab === 'about' ? '#735344' : '#ede0d8'"
+          [style.color]="activeTab === 'about' ? '#ffffff' : '#4f372c'"
+          [style.borderColor]="activeTab === 'about' ? '#52392e' : '#9c7c6d'"
+          style="border: 1.5px solid; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+          Info KR-CHAT
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main style="position: relative; z-index: 10; max-width: 960px; margin: 26px auto 0; padding: 0 18px;">
+
+    <!-- BANNER KONTEKS & KESOPANAN: HANYA DI HALAMAN UTAMA -->
+    <section *ngIf="activeTab === 'checker'" style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 26px; overflow: hidden; box-shadow: 0 14px 32px rgba(74, 46, 73, 0.14); margin-bottom: 24px;">
+      <div style="background: linear-gradient(90deg, #b898b7 0%, #a5bca4 55%, #bfa497 100%); border-bottom: 2px solid #8c698a; padding: 9px 18px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; gap: 6px;">
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #6e4a6c; display: inline-block;"></span>
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #587357; display: inline-block;"></span>
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #6b4b3d; display: inline-block;"></span>
+        </div>
+        <span style="font-family: 'Courier New', monospace; font-size: 0.76rem; font-weight: 800; color: #2f1b30; letter-spacing: 0.8px;">
+          konteks & kesopanan bahasa korea
+        </span>
+        <span style="font-size: 0.86rem; color: #2f1b30; font-weight: 800;">✧</span>
+      </div>
+
+      <div style="padding: 18px 28px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;">
+        <div style="flex: 1; min-width: 260px;">
+          <h1 style="margin: -4px 0 10px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.78rem; color: #362038; font-weight: 700; line-height: 1.24;">
+            Bukan sekadar tahu bahasa Korea, faham juga cara nak gunakannya!
+          </h1>
+
+          <p style="margin: 0; color: #4d394f; font-size: 0.95rem; line-height: 1.62; font-style: italic;">
+            Setiap situasi ada bicaranya. Pilih konteks, kenal pasti kata kerja dan biar KR-CHAT bantu anda menyemak gaya pertuturan Korea yang sesuai.
+          </p>
+        </div>
+
+        <div style="flex-shrink: 0; background: linear-gradient(150deg, #eadfeb 0%, #dce6db 100%); border-radius: 22px; padding: 14px 16px; border: 2px solid #8c698a; text-align: center; position: relative;">
+          <svg width="26" height="26" viewBox="0 0 40 40" style="position: absolute; top: 8px; right: 8px;" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2 Q22 18 38 20 Q22 22 20 38 Q18 22 2 20 Q18 18 20 2 Z" fill="none" stroke="#694a3c" stroke-width="2.4"/>
+          </svg>
+
+          <svg width="124" height="124" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="70" cy="24" rx="34" ry="8" transform="rotate(-8 70 24)" stroke="#6e876d" stroke-width="3.2"/>
+            <line x1="70" y1="22" x2="70" y2="36" stroke="#694a3c" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="70" cy="18" r="5.5" fill="#8b6789"/>
+            <rect x="20" y="58" width="11" height="26" rx="5.5" fill="#7d967c"/>
+            <rect x="109" y="58" width="11" height="26" rx="5.5" fill="#7d967c"/>
+            <rect x="30" y="36" width="80" height="64" rx="24" fill="#fcf9fd" stroke="#694a3c" stroke-width="4"/>
+            <rect x="41" y="49" width="58" height="38" rx="15" fill="#3c243d"/>
+            <circle cx="57" cy="66" r="5.5" fill="#dfd0e3"/>
+            <circle cx="83" cy="66" r="5.5" fill="#dfd0e3"/>
+            <circle cx="58.5" cy="64.5" r="1.8" fill="#ffffff"/>
+            <circle cx="84.5" cy="64.5" r="1.8" fill="#ffffff"/>
+            <ellipse cx="49" cy="74" rx="4.5" ry="2.5" fill="#c99c87"/>
+            <ellipse cx="91" cy="74" rx="4.5" ry="2.5" fill="#c99c87"/>
+            <path d="M64 74 Q70 79 76 74" stroke="#cfe0ce" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <rect x="45" y="104" width="50" height="22" rx="11" fill="#b898b7" stroke="#694a3c" stroke-width="3.5"/>
+            <circle cx="70" cy="115" r="4.5" fill="#7d967c"/>
+          </svg>
+          <div style="font-family: 'Courier New', monospace; font-size: 0.74rem; font-weight: 800; color: #3c243d; margin-top: 2px;">
+            kr-bot // ready ✦
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: HALAMAN UTAMA -->
+    <section *ngIf="activeTab === 'checker'" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px;">
+
+      <!-- Panel Kiri: Mula dengan situasi anda -->
+      <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12);">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+          <span style="background: #dce6db; color: #354d34; border: 1.5px solid #6e876d; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; font-size: 0.85rem;">1</span>
+          <h2 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 700; color: #362038;">Mula dengan situasi anda</h2>
+        </div>
+
+        <p style="margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: #5c3f34; font-style: italic;">
+          Siapa yang anda nak ajak berbual? Pilih situasi yang sesuai
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px;">
+          <button
+            *ngFor="let ctx of contexts"
+            type="button"
+            (click)="selectContext(ctx.id)"
+            [style.background]="selectedContext === ctx.id ? '#6e876d' : '#efe7f1'"
+            [style.color]="selectedContext === ctx.id ? '#ffffff' : '#362038'"
+            [style.borderColor]="selectedContext === ctx.id ? '#4c614b' : '#9c7d9a'"
+            style="border: 1.5px solid; border-radius: 15px; padding: 10px 12px; text-align: left; cursor: pointer; font-weight: 700; font-size: 0.84rem;">
+            {{ ctx.label }}
+          </button>
+        </div>
+
+        <label for="verbInput" style="display: block; font-size: 0.85rem; font-weight: 700; color: #5c3f34; margin-bottom: 8px;">
+          Kata kerja atau perkataan yang ingin digunakan:
+        </label>
+        <input
+          id="verbInput"
+          type="text"
+          [(ngModel)]="queryInput"
+          placeholder="Contoh: makan, pergi, bertanya..."
+          style="width: 100%; box-sizing: border-box; padding: 12px 15px; border-radius: 15px; border: 2px solid #9c7c6d; background: #fffdfb; font-size: 0.94rem; color: #362038; outline: none; margin-bottom: 12px;"
+        />
+
+        <!-- 4 Butang Sejarah Carian Pengguna -->
+        <div style="font-family: 'Courier New', monospace; font-size: 0.75rem; font-weight: 700; color: #694a3c; margin-bottom: 6px;">carian terakhir anda:</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 20px;">
+          <button
+            *ngFor="let item of recentSearches"
+            type="button"
+            (click)="selectHistoryItem(item)"
+            style="background: #eadcd3; color: #4f372c; border: 1.5px solid #9c7c6d; border-radius: 999px; padding: 6px 12px; font-size: 0.79rem; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            {{ item }}
+          </button>
+        </div>
+
+        <!-- Satu-satunya Pencetus Semakan -->
+        <button
+          type="button"
+          (click)="analyzeVerb()"
+          style="width: 100%; background: linear-gradient(135deg, #785075 0%, #637d62 100%); color: #ffffff; border: 2px solid #4d354b; border-radius: 16px; padding: 13px 18px; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 18px rgba(74, 46, 73, 0.2);">
+          ✦ Semak Kata Kerja & Konteks
+        </button>
+      </div>
+
+      <!-- Panel Kanan: Hasil Semakan KR-CHAT -->
+      <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12); display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="background: #eadcd3; color: #4f372c; border: 1.5px solid #9c7c6d; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; font-size: 0.85rem;">2</span>
+              <h2 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 700; color: #362038;">Hasil Semakan KR-CHAT</h2>
+            </div>
+            <span style="background: #dce6db; color: #354d34; border: 1.5px solid #6e876d; font-family: 'Courier New', monospace; font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;">
+              {{ result.registerBadge }}
+            </span>
+          </div>
+
+          <div style="background: linear-gradient(145deg, #efe6f1 0%, #efe3dc 100%); border-radius: 18px; padding: 18px; margin-bottom: 16px; border: 1.5px solid #9c7d9a;">
+            <div style="font-family: 'Courier New', monospace; font-size: 0.76rem; font-weight: 800; color: #694a3c; margin-bottom: 6px;">
+              GAYA KOMUNIKASI: {{ result.targetStyle }}
+            </div>
+            <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 1.42rem; font-weight: 700; color: #362038; margin-bottom: 6px;">
+              {{ result.koreanExample }}
+            </div>
+            <div style="font-size: 0.89rem; color: #5f4261; font-style: italic; font-weight: 600;">
+              {{ result.romanization }}
+            </div>
+            <div style="font-size: 0.86rem; color: #543b30; margin-top: 4px; font-weight: 600;">
+              Maksud: "{{ result.meaning }}"
+            </div>
+          </div>
+
+          <p style="margin: 0 0 14px; font-size: 0.91rem; line-height: 1.6; color: #3d2a3f;">
+            <strong>Konteks penggunaan:</strong> {{ result.explanation }}
+          </p>
+
+          <div style="background: #e3ece2; border-left: 4px solid #637d62; padding: 12px 14px; border-radius: 12px; font-size: 0.84rem; color: #2f422e;">
+            <strong>Catatan kata kerja:</strong> {{ result.verbNote }}
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 12px; border-top: 1.5px dashed #9c7d9a; font-size: 0.81rem; color: #5c3f34; font-weight: 600;">
+          Nak tanya dengan lebih lanjut? Buka widget <strong>KR-CHAT</strong> di sudut kanan bawah!
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JONDAEMAL & BANMAL (HORIZONTAL SEBELAH-MENYEBELAH) -->
+    <section *ngIf="activeTab === 'levels'" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch;">
+      <!-- Kad 1: Jondaemal -->
+      <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 10px 24px rgba(74, 46, 73, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span style="background: #dce6db; color: #354d34; border: 1.5px solid #6e876d; font-family: 'Courier New', monospace; font-weight: 800; font-size: 0.74rem; padding: 4px 11px; border-radius: 999px;">
+            SOPAN & BERADAB
+          </span>
+          <h2 style="margin: 14px 0 4px; font-family: Georgia, 'Times New Roman', serif; color: #362038; font-size: 1.32rem; font-weight: 700;">
+            Jondaemal (존댓말)
+          </h2>
+          <small style="display: block; font-size: 0.84rem; font-weight: 700; color: #694a3c; margin-bottom: 12px;">
+            Bila nak tunjuk rasa hormat?
+          </small>
+          <p style="margin: 0 0 16px; color: #4d394f; font-size: 0.92rem; line-height: 1.6;">
+            Gaya pertuturan sopan ini sesuai digunakan ketika berbual dengan pensyarah, senior atau individu yang anda hormati.
+          </p>
+        </div>
+
+        <div style="background: #efe6f1; border: 1.5px solid #9c7d9a; padding: 14px; border-radius: 16px; font-size: 0.9rem; color: #3c243d;">
+          <strong>Contoh:</strong> “교수님, 지금 질문해도 괜찮을까요?” <span style="color: #694a3c;">(Pensyarah, bolehkah saya bertanya sekarang?)</span>
+        </div>
+      </div>
+
+      <!-- Kad 2: Banmal -->
+      <div style="background: #fcf9fd; border: 2px solid #9c7c6d; border-radius: 24px; padding: 24px; box-shadow: 0 10px 24px rgba(92, 63, 52, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span style="background: #eadcd3; color: #4f372c; border: 1.5px solid #9c7c6d; font-family: 'Courier New', monospace; font-weight: 800; font-size: 0.74rem; padding: 4px 11px; border-radius: 999px;">
+            SANTAI DAN MESRA
+          </span>
+          <h2 style="margin: 14px 0 4px; font-family: Georgia, 'Times New Roman', serif; color: #362038; font-size: 1.32rem; font-weight: 700;">
+            Banmal (반말)
+          </h2>
+          <small style="display: block; font-size: 0.84rem; font-weight: 700; color: #694a3c; margin-bottom: 12px;">
+            Bila dah selesa, boleh lebih santai!
+          </small>
+          <p style="margin: 0 0 16px; color: #4d394f; font-size: 0.92rem; line-height: 1.6;">
+            Gaya pertuturan ini sesuai digunakan ketika berbual dengan kawan rapat, keluarga atau individu yang mempunyai hubungan akrab dengan anda.
+          </p>
+        </div>
+
+        <div style="background: #f3e8e1; border: 1.5px solid #9c7c6d; padding: 14px; border-radius: 16px; font-size: 0.9rem; color: #4f372c;">
+          <strong>Contoh:</strong> “어디 가? 나도 같이 갈래!” <span style="color: #694a3c;">(Nak ke mana? Aku pun nak ikut sekali! — kawan rapat)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INFO KR-CHAT (LEBIH INFORMATIF + SUSUNAN HORIZONTAL) -->
+    <div *ngIf="activeTab === 'about'" style="display: flex; flex-direction: column; gap: 20px;">
+
+      <!-- Bahagian Horizontal Atas: Gambaran Keseluruhan KR-CHAT -->
+      <section style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px 26px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <div style="flex: 1 1 520px;">
+          <span style="background: #efe6f1; color: #6e4a6c; border: 1.5px solid #8c698a; font-family: 'Courier New', monospace; font-weight: 800; font-size: 0.74rem; padding: 4px 12px; border-radius: 999px;">
+            KENALI KR-CHAT • PROJEK PRAGMATIK KOREA
+          </span>
+          <h2 style="margin: 12px 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.38rem; font-weight: 700; color: #362038;">
+            ✦ Apa sebenarnya fungsi KR-CHAT ni?
+          </h2>
+          <p style="margin: 0; font-size: 0.92rem; color: #463348; line-height: 1.65;">
+            Dalam bahasa Korea, ayat yang betul dari segi tatabahasa belum tentu sesuai dengan situasi. <strong>KR-CHAT</strong> dibangunkan khas sebagai rakan rujukan pantas untuk membantu pelajar memilih laras bahasa yang tepat — sama ada sopan (<em>Jondaemal</em>) ataupun santai (<em>Banmal</em>) — supaya komunikasi harian anda lebih yakin, natural, dan tidak menimbulkan salah faham.
+          </p>
+        </div>
+
+        <div style="flex: 0 1 260px; background: linear-gradient(145deg, #dce6db 0%, #efe6f1 100%); border: 1.5px solid #6e876d; border-radius: 18px; padding: 16px 18px;">
+          <div style="font-family: 'Courier New', monospace; font-size: 0.74rem; font-weight: 800; color: #354d34; margin-bottom: 6px;">
+            FOKUS UTAMA SISTEM
+          </div>
+          <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: #362038; line-height: 1.65; font-weight: 600;">
+            <li>35+ kata kerja dasar harian</li>
+            <li>4 situasi interaksi sosial</li>
+            <li>Chatbot interaktif KR-CHAT 24/7</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Bahagian 3 Petak Tengah: Teras Pembelajaran -->
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px;">
+        <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(74, 46, 73, 0.08);">
+          <div style="font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #6e4a6c; margin-bottom: 8px;">✦ Elak "Awkward Moment"</div>
+          <p style="margin: 0; font-size: 0.89rem; color: #463348; line-height: 1.62;">
+            Ramai pelajar terbiasa guna ayat buku teks atau ayat K-drama tanpa sedar aspek struktur bahasa Korea. KR-CHAT dapat bantu bezakan bila anda patut guna akhiran <strong>-요 / -세요</strong> dan bila boleh terus guna sesuatu perkataan dalam bentuk santai.
+          </p>
+        </div>
+
+        <div style="background: #fcf9fd; border: 2px solid #6e876d; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(53, 77, 52, 0.08);">
+          <div style="font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #3c543b; margin-bottom: 8px;">✧ Konteks vs Terjemahan Literal</div>
+          <p style="margin: 0; font-size: 0.89rem; color: #463348; line-height: 1.62;">
+            Terjemahan biasa hanya menukarkan perkataan satu demi satu. Pendekatan pragmatik di sini menilai <strong>dengan siapa anda berbicara?</strong> — pensyarah, senior, kenalan baru, atau kenalan rapat — sebelum mencadangkan bentuk kata kerja.
+          </p>
+        </div>
+
+        <div style="background: #fcf9fd; border: 2px solid #9c7c6d; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(92, 63, 52, 0.08);">
+          <div style="font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #694a3c; margin-bottom: 8px;">★ Rujukan Dialog & Media Korea</div>
+          <p style="margin: 0; font-size: 0.89rem; color: #463348; line-height: 1.62;">
+            Contoh ayat dan catatan kata kerja dirangka berpandukan Kamus Rasmi Bahasa Korea, pertuturan dalam K-drama serta filem Korea, dan pemerhatian pola penggunaan sebenar dalam kalangan pelajar bahasa Korea.
+          </p>
+        </div>
+      </section>
+
+      <!-- Bahagian Horizontal Bawah: Cara Guna Pantas -->
+      <section style="background: #fcf9fd; border: 2px solid #9c7c6d; border-radius: 24px; padding: 22px 26px; box-shadow: 0 12px 26px rgba(92, 63, 52, 0.1);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+          <h3 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.18rem; font-weight: 700; color: #362038;">
+            ⚡ Macam mana nak memanfaatkan KR-CHAT sepenuhnya?
+          </h3>
+          <span style="font-family: 'Courier New', monospace; font-size: 0.74rem; font-weight: 800; color: #694a3c; background: #f3e8e1; border: 1px solid #9c7c6d; padding: 3px 10px; border-radius: 999px;">
+            3 LANGKAH RINGKAS
+          </span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+          <div style="background: #f5eff7; border: 1.5px solid #9c7d9a; border-radius: 16px; padding: 14px;">
+            <div style="font-weight: 800; font-size: 0.86rem; color: #6e4a6c; margin-bottom: 4px;">01. Semak di Halaman Utama</div>
+            <p style="margin: 0; font-size: 0.84rem; color: #463348; line-height: 1.55;">
+              Pilih situasi (contohnya <em>Pensyarah atau Senior</em>) dan taip kata kerja seperti <strong>duduk</strong>, <strong>lari</strong>, atau <strong>balik</strong> untuk lihat perubahan bentuk ayat.
+            </p>
+          </div>
+
+          <div style="background: #ebf2ea; border: 1.5px solid #7d967c; border-radius: 16px; padding: 14px;">
+            <div style="font-weight: 800; font-size: 0.86rem; color: #354d34; margin-bottom: 4px;">02. Banding Laras Bahasa</div>
+            <p style="margin: 0; font-size: 0.84rem; color: #463348; line-height: 1.55;">
+              Rujuk tab <strong>Jondaemal & Banmal</strong> untuk faham perbezaan fungsi sosial antara pertuturan sopan dan santai.
+            </p>
+          </div>
+
+          <div style="background: #f5ece6; border: 1.5px solid #9c7c6d; border-radius: 16px; padding: 14px;">
+            <div style="font-weight: 800; font-size: 0.86rem; color: #694a3c; margin-bottom: 4px;">03. Soal Jawab dengan Bot</div>
+            <p style="margin: 0; font-size: 0.84rem; color: #463348; line-height: 1.55;">
+              Klik ikon chatbot <strong>KR-CHAT</strong> di penjuru kanan bawah untuk berlatih dialog atau tanya situasi komunikasi yang lebih spesifik.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+</div>

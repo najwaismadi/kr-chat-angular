@@ -1,4 +1,5 @@
 
+<!-- CSS untuk Kesan Hover Butang (Kekalkan seperti asal) -->
 <style>
   .kr-y2k-app button {
     transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
@@ -17,18 +18,27 @@
   }
 </style>
 
-<div class="kr-y2k-app" style="min-height: 100vh; background-color: #ece5f2; background-image: radial-gradient(circle at 15% 18%, rgba(162, 192, 165, 0.35) 0%, rgba(162, 192, 165, 0) 46%), radial-gradient(circle at 86% 24%, rgba(196, 174, 208, 0.38) 0%, rgba(196, 174, 208, 0) 48%), radial-gradient(circle at 78% 84%, rgba(158, 188, 161, 0.30) 0%, rgba(158, 188, 161, 0) 46%), linear-gradient(165deg, #f3eef7 0%, #e7dfee 52%, #e3eae3 100%); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #362238; padding-bottom: 104px; position: relative; overflow-x: hidden;">
+<!-- Main Container dengan Background Baharu -->
+<div class="kr-y2k-app" style="min-height: 100vh;
+     /* Pautan imej latar belakang Seoul Cherry Blossom Pagi */
+     background-image: url('https://images.unsplash.com/photo-1588696853983-c1d041f1c3b9?q=80&w=1920');
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+     background-attachment: fixed; /* Imej statik semasa skrol */
+     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+     color: #362238;
+     padding-bottom: 104px;
+     position: relative;
+     overflow-x: hidden;">
 
-  <!-- SOFT PURPLE + A LITTLE BLURRED SAGE GREEN SHADOW SHADE -->
-  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;">
-    <div style="position: absolute; top: -110px; left: -90px; width: 420px; height: 420px; border-radius: 50%; background: rgba(158, 189, 162, 0.34); filter: blur(90px);"></div>
-    <div style="position: absolute; top: 20%; right: -110px; width: 430px; height: 430px; border-radius: 50%; background: rgba(188, 163, 201, 0.30); filter: blur(96px);"></div>
-    <div style="position: absolute; bottom: -120px; left: 24%; width: 450px; height: 450px; border-radius: 50%; background: rgba(166, 194, 170, 0.26); filter: blur(100px);"></div>
-  </div>
+  <!-- Lapisan Overlay Gelap Sedikit untuk Kontras Teks -->
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgba(0, 0, 0, 0.24);"></div>
 
   <!-- Top Navbar -->
   <header style="position: sticky; top: 14px; z-index: 20; max-width: 960px; margin: 0 auto; padding: 0 16px;">
-    <div style="background: #fbf7fc; border: 2px solid #8c698a; border-radius: 999px; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 24px rgba(74, 46, 73, 0.16);">
+    <!-- Tambah background: rgba(255, 255, 255, 0.88) untuk kebolehbacaan navbar -->
+    <div style="background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(4px); border: 2px solid #8c698a; border-radius: 999px; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 24px rgba(74, 46, 73, 0.16);">
 
       <div style="display: flex; align-items: center; gap: 10px;">
         <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #8b6789, #7d967c); border: 1.5px solid #5c3f34; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1rem;">
@@ -80,8 +90,9 @@
   <main style="position: relative; z-index: 10; max-width: 960px; margin: 26px auto 0; padding: 0 18px;">
 
     <!-- BANNER KONTEKS & KESOPANAN: HANYA DI HALAMAN UTAMA -->
-    <section *ngIf="activeTab === 'checker'" style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 26px; overflow: hidden; box-shadow: 0 14px 32px rgba(74, 46, 73, 0.14); margin-bottom: 24px;">
-      <div style="background: linear-gradient(90deg, #b898b7 0%, #a5bca4 55%, #bfa497 100%); border-bottom: 2px solid #8c698a; padding: 9px 18px; display: flex; align-items: center; justify-content: space-between;">
+    <!-- Tambah background: rgba(255, 255, 255, 0.84) + blur pada banner -->
+    <section *ngIf="activeTab === 'checker'" style="background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(3px); border: 2px solid #8c698a; border-radius: 26px; overflow: hidden; box-shadow: 0 14px 32px rgba(74, 46, 73, 0.14); margin-bottom: 24px;">
+      <div style="background: linear-gradient(90deg, rgba(184, 152, 183, 0.8) 0%, rgba(165, 188, 164, 0.8) 55%, rgba(191, 164, 151, 0.8) 100%); border-bottom: 2px solid #8c698a; padding: 9px 18px; display: flex; align-items: center; justify-content: space-between;">
         <div style="display: flex; gap: 6px;">
           <span style="width: 11px; height: 11px; border-radius: 50%; background: #6e4a6c; display: inline-block;"></span>
           <span style="width: 11px; height: 11px; border-radius: 50%; background: #587357; display: inline-block;"></span>
@@ -138,7 +149,7 @@
     <section *ngIf="activeTab === 'checker'" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px;">
 
       <!-- Panel Kiri: Mula dengan situasi anda -->
-      <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12);">
+      <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12);">
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
           <span style="background: #dce6db; color: #354d34; border: 1.5px solid #6e876d; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; font-size: 0.85rem;">1</span>
           <h2 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 700; color: #362038;">Mula dengan situasi anda</h2>
@@ -194,7 +205,7 @@
       </div>
 
       <!-- Panel Kanan: Hasil Semakan KR-CHAT -->
-      <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12); display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px;">
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -206,7 +217,7 @@
             </span>
           </div>
 
-          <div style="background: linear-gradient(145deg, #efe6f1 0%, #efe3dc 100%); border-radius: 18px; padding: 18px; margin-bottom: 16px; border: 1.5px solid #9c7d9a;">
+          <div style="background: linear-gradient(145deg, rgba(239, 230, 241, 0.9) 0%, rgba(239, 227, 220, 0.9) 100%); border-radius: 18px; padding: 18px; margin-bottom: 16px; border: 1.5px solid #9c7d9a;">
             <div style="font-family: 'Courier New', monospace; font-size: 0.76rem; font-weight: 800; color: #694a3c; margin-bottom: 6px;">
               GAYA KOMUNIKASI: {{ result.targetStyle }}
             </div>
@@ -225,7 +236,7 @@
             <strong>Konteks penggunaan:</strong> {{ result.explanation }}
           </p>
 
-          <div style="background: #e3ece2; border-left: 4px solid #637d62; padding: 12px 14px; border-radius: 12px; font-size: 0.84rem; color: #2f422e;">
+          <div style="background: rgba(227, 236, 226, 0.9); border-left: 4px solid #637d62; padding: 12px 14px; border-radius: 12px; font-size: 0.84rem; color: #2f422e;">
             <strong>Catatan kata kerja:</strong> {{ result.verbNote }}
           </div>
         </div>
@@ -236,10 +247,10 @@
       </div>
     </section>
 
-    <!-- TAB 2: JONDAEMAL & BANMAL (HORIZONTAL SEBELAH-MENYEBELAH) -->
+    <!-- TAB 2: JONDAEMAL & BANMAL -->
     <section *ngIf="activeTab === 'levels'" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch;">
       <!-- Kad 1: Jondaemal -->
-      <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 10px 24px rgba(74, 46, 73, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #8c698a; border-radius: 24px; padding: 24px; box-shadow: 0 10px 24px rgba(74, 46, 73, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <span style="background: #dce6db; color: #354d34; border: 1.5px solid #6e876d; font-family: 'Courier New', monospace; font-weight: 800; font-size: 0.74rem; padding: 4px 11px; border-radius: 999px;">
             SOPAN & BERADAB
@@ -255,13 +266,13 @@
           </p>
         </div>
 
-        <div style="background: #efe6f1; border: 1.5px solid #9c7d9a; padding: 14px; border-radius: 16px; font-size: 0.9rem; color: #3c243d;">
+        <div style="background: rgba(239, 230, 241, 0.9); border: 1.5px solid #9c7d9a; padding: 14px; border-radius: 16px; font-size: 0.9rem; color: #3c243d;">
           <strong>Contoh:</strong> “교수님, 지금 질문해도 괜찮을까요?” <span style="color: #694a3c;">(Pensyarah, bolehkah saya bertanya sekarang?)</span>
         </div>
       </div>
 
       <!-- Kad 2: Banmal -->
-      <div style="background: #fcf9fd; border: 2px solid #9c7c6d; border-radius: 24px; padding: 24px; box-shadow: 0 10px 24px rgba(92, 63, 52, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #9c7c6d; border-radius: 24px; padding: 24px; box-shadow: 0 10px 24px rgba(92, 63, 52, 0.1); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <span style="background: #eadcd3; color: #4f372c; border: 1.5px solid #9c7c6d; font-family: 'Courier New', monospace; font-weight: 800; font-size: 0.74rem; padding: 4px 11px; border-radius: 999px;">
             SANTAI DAN MESRA
@@ -277,17 +288,17 @@
           </p>
         </div>
 
-        <div style="background: #f3e8e1; border: 1.5px solid #9c7c6d; padding: 14px; border-radius: 16px; font-size: 0.9rem; color: #4f372c;">
+        <div style="background: rgba(243, 232, 225, 0.9); border: 1.5px solid #9c7c6d; padding: 14px; border-radius: 16px; font-size: 0.9rem; color: #4f372c;">
           <strong>Contoh:</strong> “어디 가? 나도 같이 갈래!” <span style="color: #694a3c;">(Nak ke mana? Aku pun nak ikut sekali! — kawan rapat)</span>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: INFO KR-CHAT (LEBIH INFORMATIF + SUSUNAN HORIZONTAL) -->
+    <!-- TAB 3: INFO KR-CHAT -->
     <div *ngIf="activeTab === 'about'" style="display: flex; flex-direction: column; gap: 20px;">
 
-      <!-- Bahagian Horizontal Atas: Gambaran Keseluruhan KR-CHAT -->
-      <section style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 24px; padding: 24px 26px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+      <!-- Bahagian Horizontal Atas -->
+      <section style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #8c698a; border-radius: 24px; padding: 24px 26px; box-shadow: 0 12px 26px rgba(74, 46, 73, 0.12); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
         <div style="flex: 1 1 520px;">
           <span style="background: #efe6f1; color: #6e4a6c; border: 1.5px solid #8c698a; font-family: 'Courier New', monospace; font-weight: 800; font-size: 0.74rem; padding: 4px 12px; border-radius: 999px;">
             KENALI KR-CHAT • PROJEK PRAGMATIK KOREA
@@ -312,23 +323,23 @@
         </div>
       </section>
 
-      <!-- Bahagian 3 Petak Tengah: Teras Pembelajaran -->
+      <!-- Bahagian 3 Petak Tengah -->
       <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px;">
-        <div style="background: #fcf9fd; border: 2px solid #8c698a; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(74, 46, 73, 0.08);">
+        <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #8c698a; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(74, 46, 73, 0.08);">
           <div style="font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #6e4a6c; margin-bottom: 8px;">✦ Elak "Awkward Moment"</div>
           <p style="margin: 0; font-size: 0.89rem; color: #463348; line-height: 1.62;">
             Ramai pelajar terbiasa guna ayat buku teks atau ayat K-drama tanpa sedar aspek struktur bahasa Korea. KR-CHAT dapat bantu bezakan bila anda patut guna akhiran <strong>-요 / -세요</strong> dan bila boleh terus guna sesuatu perkataan dalam bentuk santai.
           </p>
         </div>
 
-        <div style="background: #fcf9fd; border: 2px solid #6e876d; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(53, 77, 52, 0.08);">
+        <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #6e876d; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(53, 77, 52, 0.08);">
           <div style="font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #3c543b; margin-bottom: 8px;">✧ Konteks vs Terjemahan Literal</div>
           <p style="margin: 0; font-size: 0.89rem; color: #463348; line-height: 1.62;">
             Terjemahan biasa hanya menukarkan perkataan satu demi satu. Pendekatan pragmatik di sini menilai <strong>dengan siapa anda berbicara?</strong> — pensyarah, senior, kenalan baru, atau kenalan rapat — sebelum mencadangkan bentuk kata kerja.
           </p>
         </div>
 
-        <div style="background: #fcf9fd; border: 2px solid #9c7c6d; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(92, 63, 52, 0.08);">
+        <div style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #9c7c6d; border-radius: 22px; padding: 22px; box-shadow: 0 10px 22px rgba(92, 63, 52, 0.08);">
           <div style="font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #694a3c; margin-bottom: 8px;">★ Rujukan Dialog & Media Korea</div>
           <p style="margin: 0; font-size: 0.89rem; color: #463348; line-height: 1.62;">
             Contoh ayat dan catatan kata kerja dirangka berpandukan Kamus Rasmi Bahasa Korea, pertuturan dalam K-drama serta filem Korea, dan pemerhatian pola penggunaan sebenar dalam kalangan pelajar bahasa Korea.
@@ -336,8 +347,8 @@
         </div>
       </section>
 
-      <!-- Bahagian Horizontal Bawah: Cara Guna Pantas -->
-      <section style="background: #fcf9fd; border: 2px solid #9c7c6d; border-radius: 24px; padding: 22px 26px; box-shadow: 0 12px 26px rgba(92, 63, 52, 0.1);">
+      <!-- Bahagian Horizontal Bawah -->
+      <section style="background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(2px); border: 2px solid #9c7c6d; border-radius: 24px; padding: 22px 26px; box-shadow: 0 12px 26px rgba(92, 63, 52, 0.1);">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
           <h3 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.18rem; font-weight: 700; color: #362038;">
             ⚡ Macam mana nak memanfaatkan KR-CHAT sepenuhnya?
